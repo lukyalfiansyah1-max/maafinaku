@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maafin Aku Ya 🥺💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+}
+
+.container {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.9);
+    padding: 30px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 400px;
+    margin: auto;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    font-size: 15px;
+    color: #444;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 5px;
+}
+
+button:hover {
+    background: #ff1e4d;
+}
+
+#noBtn {
+    position: absolute;
+}
+
+.heart {
+    position: absolute;
+    font-size: 25px;
+    cursor: pointer;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Maafin Aku Ya 🥺💖</h1>
+    <p>
+        Aku tau aku salah dan aku nyesel banget...  
+        Aku gak pernah ada niat buat nyakitin kamu.  
+        Kamu itu orang paling berharga buat aku.  
+        Aku cuma mau kamu senyum lagi ke aku 😔💞
+    </p>
+
+    <p><b>Klik 5 hati dulu biar aku dimaafin 😭</b></p>
+    <p id="counter">Hati terkumpul: 0 / 5</p>
+
+    <button onclick="forgive()">Maafin Aku 💕</button>
+    <button id="noBtn">Gak Mau 😤</button>
+</div>
+
+<audio autoplay loop>
+    <source src="https://files.catbox.moe/5gk4xv.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let count = 0;
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    heart.onclick = function() {
+        count++;
+        document.getElementById("counter").innerText = "Hati terkumpul: " + count + " / 5";
+        heart.remove();
+
+        if (count >= 5) {
+            alert("YEAYYY MAKASIH UDAH MAAFIN AKU 😭💖");
+        }
+    };
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+}
+
+setInterval(createHeart, 800);
+
+// tombol kabur
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.top = Math.random() * 80 + "%";
+    noBtn.style.left = Math.random() * 80 + "%";
+});
+
+// tombol maaf
+function forgive() {
+    if (count < 5) {
+        alert("Kumpulin dulu 5 hati yaa 😭💖");
+    } else {
+        alert("AKU SAYANG KAMU BANGETTT 💞😭");
+    }
+}
+</script>
+
+</body>
+</html>
